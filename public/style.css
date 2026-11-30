@@ -245,6 +245,13 @@ h2 {
 .direction-pad button:disabled { opacity: 0.5; }
 .direction-pad button:not(:disabled):hover { border-color: var(--mint); }
 
+.keyboard-help {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
 .next-run {
   width: 100%;
   margin-top: 12px;
