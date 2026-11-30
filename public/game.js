@@ -4,6 +4,7 @@ const maze = document.getElementById("maze");
 const connection = document.getElementById("connection");
 const run = document.getElementById("run");
 const relics = document.getElementById("relics");
+const progress = document.getElementById("relic-progress");
 const moves = document.getElementById("moves");
 const goal = document.getElementById("goal");
 const nextRun = document.getElementById("next-run");
@@ -105,8 +106,12 @@ function render() {
   }
   run.textContent = `${state.run}번째 탐사`;
   relics.textContent = `${state.recovered.length} / ${relicTotal}`;
-  moves.textContent = state.moves;
-  const message = state.finished ? "탐사 완료!" : exitOpen ? "출구가 열렸습니다." : "유물을 모아 출구를 여세요.";
+  progress.max = relicTotal;
+  progress.value = state.recovered.length;
+  moves.textContent = `${state.moves}회`;
+  let message = `유물 ${relicTotal - state.recovered.length}개가 남았습니다.`;
+  if (exitOpen) message = "출구가 열렸습니다. 출구까지 이동하세요.";
+  if (state.finished) message = "탐사 완료!";
   if (goal.textContent !== message) goal.textContent = message;
   nextRun.hidden = !state.finished;
   nextRun.disabled = !ready;
