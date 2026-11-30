@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>유물 길찾기</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="masthead">
+      <div>
+        <h1>유물 길찾기</h1>
+        <p>한 탐사대를 함께 움직여 유물 세 개를 모으고 출구에 도착하세요.</p>
+      </div>
+      <p id="connection" class="connection" role="status">연결 중</p>
+    </header>
+
+    <div class="game">
+      <section class="map-panel" aria-labelledby="run">
+        <h2 id="run">탐사 지도</h2>
+        <div id="maze" class="maze" role="group" aria-label="공유 미로"></div>
+        <div class="legend" aria-hidden="true">
+          <span class="explorer">● 탐사대</span>
+          <span class="relic">◆ 유물</span>
+          <span class="exit">↗ 출구</span>
+        </div>
+        <noscript>게임에 참여하려면 JavaScript를 켜세요.</noscript>
+      </section>
+
+      <section class="controls-panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">탐사 진행</h2>
+        <dl class="metrics">
+          <div><dt>유물</dt><dd id="relics">–</dd></div>
+          <div><dt>이동</dt><dd id="moves">–</dd></div>
+        </dl>
+        <p id="goal" class="goal" role="status">지도를 불러오는 중입니다.</p>
+        <div class="direction-pad" aria-label="방향키" role="group">
+          <button type="button" data-direction="ArrowUp" aria-label="위" disabled>↑</button>
+          <button type="button" data-direction="ArrowLeft" aria-label="왼쪽" disabled>←</button>
+          <button type="button" data-direction="ArrowDown" aria-label="아래" disabled>↓</button>
+          <button type="button" data-direction="ArrowRight" aria-label="오른쪽" disabled>→</button>
+        </div>
+        <button id="next-run" class="next-run" type="button" hidden>다음 탐사</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
