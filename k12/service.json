@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "service_id": "p2-quest",
+  "runtime": {
+    "profile": "node-22",
+    "command": ["node", "server.js"],
+    "port": 8080,
+    "memory_mib": 512,
+    "cpu": 1,
+    "pids": 32,
+    "websocket": true,
+    "max_body_kib": 16
+  },
+  "data": {"kind": "sqlite", "quota_mib": 64},
+  "health": {"path": "/healthz", "version_path": "/version"},
+  "restore_check": {
+    "max_age_hours": 24,
+    "tables": {"expedition": {"min_rows": 1}, "relics": {"min_rows": 3}}
+  },
+  "read": {
+    "logs": true,
+    "metrics": false,
+    "db": {"allow": {"expedition": ["id", "run", "position", "moves"], "relics": ["position", "recovered"]}}
+  },
+  "domains": [{"kind": "sub", "name": "p2-quest.kimimrom.com"}]
+}

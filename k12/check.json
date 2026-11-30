@@ -1,0 +1,5 @@
+{
+  "tests": [["node", "--test", "test/game.test.js"]],
+  "locks": ["package-lock.json"],
+  "migration_check": ["node", "--test", "test/database.test.js"]
+}
