@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "from": "S0",
+  "to": "S1",
+  "sql": "ALTER TABLE expedition ADD COLUMN hint TEXT NOT NULL DEFAULT '가운데 가로 통로를 따라 미로의 양쪽으로 이동할 수 있습니다.';",
+  "checks": [
+    "SELECT count(id) = 1 FROM expedition WHERE id = 1 AND run >= 1",
+    "SELECT count(position) = 3 FROM relics WHERE recovered IN (0, 1)"
+  ],
+  "accepts": ["S0", "S1"]
+}

@@ -7,6 +7,8 @@ const relics = document.getElementById("relics");
 const progress = document.getElementById("relic-progress");
 const moves = document.getElementById("moves");
 const goal = document.getElementById("goal");
+const hint = document.getElementById("route-hint");
+const defaultHint = hint.textContent;
 const nextRun = document.getElementById("next-run");
 const arrows = [...document.querySelectorAll("[data-direction]")];
 
@@ -113,6 +115,7 @@ function render() {
   if (exitOpen) message = "출구가 열렸습니다. 출구까지 이동하세요.";
   if (state.finished) message = "탐사 완료!";
   if (goal.textContent !== message) goal.textContent = message;
+  hint.textContent = state.hint ?? defaultHint;
   nextRun.hidden = !state.finished;
   nextRun.disabled = !ready;
 }

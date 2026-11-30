@@ -12,6 +12,7 @@
     "max_body_kib": 16
   },
   "data": {"kind": "sqlite", "quota_mib": 64},
+  "migrations": "k12/migrations",
   "health": {"path": "/healthz", "version_path": "/version"},
   "restore_check": {
     "max_age_hours": 24,
