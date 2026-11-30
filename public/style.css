@@ -112,6 +112,22 @@ h2 {
   border-radius: 14px;
 }
 
+.map-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.explorer-position {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer-position:empty { display: none; }
+
 .maze {
   display: grid;
   grid-template-columns: repeat(var(--maze-width, 9), minmax(0, 1fr));
