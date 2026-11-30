@@ -63,11 +63,19 @@ function build(rows) {
 }
 
 function offset(key) {
-  switch (key) {
-    case "ArrowUp": return -width;
-    case "ArrowLeft": return -1;
-    case "ArrowDown": return width;
-    case "ArrowRight": return 1;
+  switch (key.toLowerCase()) {
+    case "arrowup":
+    case "keyw":
+    case "w": return -width;
+    case "arrowleft":
+    case "keya":
+    case "a": return -1;
+    case "arrowdown":
+    case "keys":
+    case "s": return width;
+    case "arrowright":
+    case "keyd":
+    case "d": return 1;
     default: return 0;
   }
 }
@@ -132,8 +140,8 @@ for (const arrow of arrows) {
   arrow.addEventListener("click", () => move(state.position + offset(arrow.dataset.direction)));
 }
 document.addEventListener("keydown", (event) => {
-  const step = offset(event.key);
-  if (!ready || !step || event.altKey || event.ctrlKey || event.metaKey) return;
+  const step = offset(event.key) || offset(event.code);
+  if (!ready || !step || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
   move(state.position + step);
 });
