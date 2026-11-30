@@ -187,6 +187,14 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+#relic-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-bottom: 9px;
+  accent-color: var(--amber);
+}
+
 .goal { font-size: 0.875rem; }
 
 .direction-pad {
