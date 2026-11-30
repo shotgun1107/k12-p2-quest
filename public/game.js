@@ -3,6 +3,7 @@
 const maze = document.getElementById("maze");
 const connection = document.getElementById("connection");
 const run = document.getElementById("run");
+const explorerPosition = document.getElementById("explorer-position");
 const relics = document.getElementById("relics");
 const progress = document.getElementById("relic-progress");
 const moves = document.getElementById("moves");
@@ -71,6 +72,12 @@ function offset(key) {
   }
 }
 
+function coordinates(position) {
+  const row = Math.floor(position / width) + 1;
+  const column = position % width + 1;
+  return `${row}행 ${column}열`;
+}
+
 function render() {
   if (!state) return;
   if (layout !== state.maze.join("")) build(state.maze);
@@ -99,7 +106,7 @@ function render() {
       if (!exitOpen) tile.dataset.locked = "";
     }
     tile.textContent = glyph;
-    tile.setAttribute("aria-label", `${Math.floor(position / width) + 1}행 ${position % width + 1}열 ${label}`);
+    tile.setAttribute("aria-label", `${coordinates(position)} ${label}`);
     tile.disabled = !canMove(position);
   }
 
@@ -107,6 +114,7 @@ function render() {
     arrow.disabled = !canMove(state.position + offset(arrow.dataset.direction));
   }
   run.textContent = `${state.run}번째 탐사`;
+  explorerPosition.textContent = `탐사대 ${coordinates(state.position)}`;
   relics.textContent = `${state.recovered.length} / ${relicTotal}`;
   progress.max = relicTotal;
   progress.value = state.recovered.length;
