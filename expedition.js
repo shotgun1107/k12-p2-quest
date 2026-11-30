@@ -13,6 +13,7 @@ const MAZE = [
   "#...R.#E#",
   "#########",
 ];
+const DEFAULT_HINT = "가운데 가로 통로를 따라 미로의 양쪽으로 이동할 수 있습니다.";
 const WIDTH = MAZE[0].length;
 const CELLS = MAZE.join("");
 const START = CELLS.indexOf("S");
@@ -48,9 +49,11 @@ function openExpedition(filename) {
       COMMIT;
     `);
 
+    const hasHint = db.prepare("PRAGMA table_info(expedition)").all().some(({ name }) => name === "hint");
+    const hintColumn = hasHint ? "expedition.hint" : "NULL";
     const readState = db.prepare(`
       SELECT expedition.run, expedition.position, expedition.moves,
-             relics.position AS relic_position, relics.recovered
+             ${hintColumn} AS hint, relics.position AS relic_position, relics.recovered
       FROM expedition LEFT JOIN relics ON TRUE
       WHERE expedition.id = 1
       ORDER BY relics.position
@@ -77,9 +80,12 @@ function openExpedition(filename) {
     return {
       snapshot() {
         const records = readState.all();
-        const { run, position, moves } = records[0];
+        const { run, position, moves, hint } = records[0];
         const recovered = records.filter((record) => record.recovered).map((record) => record.relic_position);
-        return { type: "state", maze: MAZE, run, position, moves, recovered, finished: position === EXIT };
+        return {
+          type: "state", maze: MAZE, run, position, moves, recovered,
+          hint: hint ?? DEFAULT_HINT, finished: position === EXIT,
+        };
       },
 
       move(run, moves, target) {

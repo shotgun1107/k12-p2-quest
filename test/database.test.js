@@ -8,6 +8,7 @@ const { DatabaseSync } = require("node:sqlite");
 const { test } = require("node:test");
 const { openExpedition } = require("../expedition");
 const { COLUMNS, QUERY, fingerprint } = require("../scripts/t1-fingerprint");
+const migration = require("../k12/migrations/S0-S1.json");
 
 function databasePath(t) {
   const directory = mkdtempSync(join(tmpdir(), "p2-quest-database-"));
@@ -92,5 +93,55 @@ test("the exit opens after three relics and the next run resets the shared exped
     assert.equal(game.move(1, 0, 19), false);
   } finally {
     game.close();
+  }
+});
+
+test("the S0 to S1 expansion adds a readable hint and preserves every fingerprint row", (t) => {
+  const path = databasePath(t);
+  const game = openExpedition(path);
+  let saved;
+  try {
+    assert.equal(game.move(1, 0, 19), true);
+    assert.equal(game.move(1, 1, 28), true);
+    assert.equal(game.move(1, 2, 37), true);
+    saved = game.snapshot();
+  } finally {
+    game.close();
+  }
+
+  const writer = new DatabaseSync(path);
+  const revisedHint = "출구 쪽 세로 통로는 오른쪽에 있습니다.";
+  try {
+    const countableColumns = writer.prepare("PRAGMA table_info(expedition)");
+    const original = measurement(writer);
+    assert.deepEqual(countableColumns.all().map(({ name }) => name), ["id", "run", "position", "moves"]);
+
+    function checkMigration() {
+      for (const sql of migration.checks) {
+        const rows = writer.prepare(sql).all();
+        assert.ok(rows.length > 0, sql);
+        assert.ok(rows.every((row) => Object.values(row)[0]), sql);
+      }
+    }
+    checkMigration();
+    writer.exec("BEGIN IMMEDIATE");
+    writer.exec(migration.sql);
+    writer.exec("COMMIT");
+    checkMigration();
+
+    assert.deepEqual(countableColumns.all().map(({ name }) => name), ["id", "run", "position", "moves", "hint"]);
+    assert.deepEqual(measurement(writer), original);
+    assert.equal(writer.prepare("SELECT hint FROM expedition WHERE id = 1").get().hint, saved.hint);
+    writer.prepare("UPDATE expedition SET hint = ? WHERE id = 1").run(revisedHint);
+    assert.deepEqual(measurement(writer), original);
+  } finally {
+    writer.close();
+  }
+
+  const migrated = openExpedition(path);
+  try {
+    assert.deepEqual(migrated.snapshot(), { ...saved, hint: revisedHint });
+  } finally {
+    migrated.close();
   }
 });

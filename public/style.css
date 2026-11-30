@@ -197,6 +197,16 @@ h2 {
 
 .goal { font-size: 0.875rem; }
 
+.hint {
+  margin-top: 8px;
+  padding-inline-start: 9px;
+  border-inline-start: 2px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
 .direction-pad {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 48px));
